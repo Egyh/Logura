@@ -13,4 +13,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
+COPY Gemfile Gemfile.lock ./
+RUN bundle config set path '/bundle' \
+    && bundle install --jobs=4 --retry=3
+
+COPY . .
+
 CMD ["bash"]
